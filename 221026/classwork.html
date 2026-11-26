@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>class Exercise</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        />
+        <style>
+			
+:root {
+    /* Adventure brand colors */
+    --bs-primary: #292D28;
+    --bs-primary-rgb: 232, 117, 36;
+    --bs-link-color: #292D28;
+    --bs-link-hover-color: #292D28;
+    --bs-focus-ring-color: rgba(232, 117, 36, 0.25);
+}
+
+/* Main website background */
+body {
+    background-color: #F8F5EC;
+}
+
+/* Adventure orange background */
+.bg-brand-orange {
+    background-color: #E87524;
+}
+
+/* Adventure green background */
+.bg-brand-green {
+    background-color: #246B45;
+}
+
+/* Adventure orange text */
+.text-brand-black {
+    color: #292D28;
+}
+
+/* Adventure green text */
+.text-brand-green {
+    color: #246B45;
+}
+
+/* Primary buttons */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #E87524;
+    --bs-btn-border-color: #E87524;
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #C85D16;
+    --bs-btn-hover-border-color: #C85D16;
+
+    --bs-btn-focus-shadow-rgb: 232, 117, 36;
+
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #AC4D12;
+    --bs-btn-active-border-color: #AC4D12;
+
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #E87524;
+    --bs-btn-disabled-border-color: #E87524;
+}
+
+/* Adventure section */
+.bg-adventure {
+    background-color: #246B45;
+    color: #FFFFFF;
+}
+
+/* Adventure cards */
+.adventure-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E0D4;
+    border-radius: 12px;
+}
+
+/* Adventure links */
+a {
+    color: #246B45;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #174A30;
+}
+
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-md navbar-dark bg-brand-orange">
+            <div class="container">
+                <a class="navbar-brand" href="#">DRUK ADVANTURE</a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-controls="mainNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">HOME</a>
+                        </li>
+						<li class="nav-item">
+                            <a class="nav-link active" href="#">REVIEW</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#work">WORK</a></li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="#"
+                                data-bs-toggle="modal"
+                                data-bs-target="#contactModal"
+                                >Contact</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div
+            id="heroSlides"
+            class="carousel slide carousel-fade"
+            data-bs-ride="carousel"
+        >
+            <div class="carousel-indicators">
+                <button
+                    type="button"
+                    data-bs-target="#heroSlides"
+                    data-bs-slide-to="0"
+                    class="active"
+                    aria-current="true"
+                    aria-label="Slide 1"
+                ></button>
+                <button
+                    type="button"
+                    data-bs-target="#heroSlides"
+                    data-bs-slide-to="1"
+                    aria-label="Slide 2"
+                ></button>
+                <button
+                    type="button"
+                    data-bs-target="#heroSlides"
+                    data-bs-slide-to="2"
+                    aria-label="Slide 3"
+                ></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img
+                        class="d-block w-100 object-fit-cover"
+                        style="height: 1000px"
+                        alt="Green mountain valley in Bhutan"
+                        src="Images/dochula.jpg"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2>WONDERS OF BHUTAN</h2>
+                        <p>MAKE MEMORIES</p>
+                        <a href="#work" class="btn btn-primary">Learn more</a>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="8000">
+                    <img
+                        class="d-block w-100 object-fit-cover"
+                        style="height: 1000px"
+                        alt="A Bhutanese dzong beside a river and green hills"
+                        src="Images\Paro-Taktsang-Bhutan.webp"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                      
+                    </div>
+                </div>
+				
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img
+                        class="d-block w-100 object-fit-cover"
+                        style="height: 1000px"
+                        alt="A Bhutanese town and fields beneath the mountains"
+                        src="Images\Punakha-Dzong-a-top-place-in-Bhutan.jpg"
+                    />
+                    <div class="carousel-caption d-none d-md-block">
+                    </div>
+                </div>
+            </div>
+            <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#heroSlides"
+                data-bs-slide="prev"
+            >
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#heroSlides"
+                data-bs-slide="next"
+            >
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        <main class="container my-5">
+            <h2 id="work" class="mb-4 text-brand-orange">POPULAR PLACES</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100">
+                        <img
+                            class="card-img-top object-fit-cover"
+                            style="height: 180px"
+                            alt="A Bhutanese dzong beside a river"
+                            src="Images/dochula.jpg"
+                        />
+                        <div class="card-body">
+                            <h5 class="card-title">Popular Place 1</h5>
+                            <p class="card-text">
+                                Dochula
+                            </p>
+                            <button
+                                class="btn btn-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#contactModal"
+                            >
+                                Learn about it
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <img
+                            class="card-img-top object-fit-cover"
+                            style="height: 180px"
+                            alt="Green mountain valley in Bhutan"
+                            src="Images\Paro-Taktsang-Bhutan.webp"
+                        />
+                        <div class="card-body">
+                            <h5 class="card-title">Popular Place 2</h5>
+                            <p class="card-text">
+                              Taktsang 
+                            </p>
+                            <button
+                                class="btn btn-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#contactModal"
+                            >
+                                Learn about it
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <img
+                            class="card-img-top object-fit-cover"
+                            style="height: 180px"
+                            alt="Bhutanese town and fields beneath the mountains"
+                            src="Images\Punakha-Dzong-a-top-place-in-Bhutan.jpg"
+                        />
+                        <div class="card-body">
+                            <h5 class="card-title">Popular Place 3</h5>
+                            <p class="card-text">
+                                Punakha
+                            </p>
+                            <button
+                                class="btn btn-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#contactModal"
+                            >
+                                Learn about it
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 class="mt-5 mb-3 text-brand-orange">Contact</h2>
+            <form id="contactForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                    <label for="firstName" class="form-label">First name</label>
+                    <input type="text" class="form-control" id="firstName" required />
+                    <div class="invalid-feedback">Please enter your first name.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="lastName" class="form-label">Last name</label>
+                    <input type="text" class="form-control" id="lastName" required />
+                    <div class="invalid-feedback">Please enter your last name.</div>
+                </div>
+                <div class="col-12">
+                    <label for="formEmail" class="form-label">Email</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="formEmail"
+                        placeholder="name@example.com"
+                        required
+                    />
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="city" />
+                </div>
+                <div class="col-md-4">
+                    <label for="topic" class="form-label">Topic</label>
+                    <select class="form-select" id="topic" required>
+                        <option value="">Choose...</option>
+                        <option>Web</option>
+                        <option>Design</option>
+                        <option>Other</option>
+                    </select>
+                    <div class="invalid-feedback">Please choose a topic.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="zip" class="form-label">Zip</label>
+                    <input type="text" class="form-control" id="zip" />
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="agree"
+                            required
+                        />
+                        <label class="form-check-label" for="agree"
+                            >I agree to the terms</label
+                        >
+                        <div class="invalid-feedback">
+                            You must agree before submitting.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+            <h2 class="mt-5 mb-3 text-brand-orange">Newsletter</h2>
+            <form class="row">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-text">@</span>
+                        <input
+                            type="email"
+                            class="form-control"
+                            placeholder="Your email"
+                            aria-label="Newsletter email"
+                        />
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </div>
+            </form>
+        </main>
+        <div
+            class="modal fade"
+            id="contactModal"
+            tabindex="-1"
+            aria-labelledby="contactModalLabel"
+            aria-hidden="true"
+            data-bs-backdrop="static"
+        >
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="contactModalLabel">Contact Us</h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="modalForm">
+                            <div class="mb-3">
+                                <label for="modalName" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="modalName" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="modalEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="modalEmail" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="modalMessage" class="form-label">Message</label>
+                                <textarea
+                                    class="form-control"
+                                    id="modalMessage"
+                                    rows="4"
+                                ></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                        >
+                            Close
+                        </button>
+                        <button type="submit" form="modalForm" class="btn btn-primary">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="bg-brand-orange text-light text-center py-3">
+            <small>Portfolio | | Forms | | @2026</small>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            document.querySelectorAll(".needs-validation").forEach((form) => {
+                form.addEventListener("submit", (event) => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                    }
+                    form.classList.add("was-validated");
+                });
+            });
+        </script>
+    </body>
+</html>
