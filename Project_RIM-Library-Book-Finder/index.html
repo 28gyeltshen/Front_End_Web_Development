@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIM Library Book Finder</title>
+<meta name="description" content="Search, locate and reserve academic books at the RIM Library (demonstration prototype).">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="sticky-top">
+<nav class="navbar navbar-expand-lg bg-white border-bottom" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="#/home"><img src="images/rim-logo.png" alt="Royal Institute of Management logo" class="brand-logo"><span class="brand-text d-none d-sm-inline">Library Book Finder</span></a>
+    <div class="d-flex align-items-center gap-2 order-lg-last">
+      <a class="btn btn-outline-primary btn-sm" href="#/results" aria-label="Search books"><i class="bi bi-search"></i></a>
+      <div id="authNav"></div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    </div>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="navMenu" role="dialog" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="navMenuLabel">Menu</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav mx-lg-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" data-nav="home" href="#/home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="results" href="#/results" id="navBrowse">Browse Books</a></li>
+          <li class="nav-item"><button class="nav-link btn btn-link" data-scroll="categories" type="button">Categories</button></li>
+          <li class="nav-item"><a class="nav-link" data-nav="my" href="#/my">My Reservations <span class="badge text-bg-success rounded-pill" id="navCount" hidden>0</span></a></li>
+          <li class="nav-item"><button class="nav-link btn btn-link" data-scroll="services" type="button">About Library</button></li>
+          <li class="nav-item"><a class="nav-link" data-nav="advanced" href="#/advanced">Advanced Search</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+
+<!-- SCREEN 01 HOME -->
+<section id="s-home" class="screen" data-title="Home">
+  <div class="hero" style="background-image:linear-gradient(90deg,rgba(20,45,67,.66) 35%,rgba(20,45,67,.2)),url('images/library-hero.png')">
+    <div class="container py-5">
+      <div class="row"><div class="col-lg-8 col-xl-7">
+        <p class="eyebrow">RIM Library · Royal Institute of Management</p>
+        <h1 class="display-5 fw-bold text-white" tabindex="-1">Discover. Explore. Find Your Next Book.</h1>
+        <p class="lead text-white-75 mb-4">Explore academic resources, discover relevant books and find exactly where they are located in the RIM Library.</p>
+        <form id="heroForm" class="search-box" role="search" novalidate>
+          <label for="heroInput" class="visually-hidden">Search by title, author, subject or ISBN</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input id="heroInput" class="form-control" type="search" placeholder="Search by title, author, subject or ISBN" autocomplete="off" aria-controls="heroSuggest">
+            <button class="btn btn-primary px-4" type="submit">Search</button>
+          </div>
+          <ul class="list-group suggest" id="heroSuggest" hidden></ul>
+        </form>
+        <div class="mt-3 text-white"><span class="me-2 small">Popular searches:</span><span id="popularChips"></span></div>
+        <a class="btn btn-link text-white px-0 mt-2" href="#/advanced"><i class="bi bi-sliders me-1"></i>Advanced search</a>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="container section" id="categories">
+    <div class="section-head"><h2>Popular Categories</h2><p>Choose a subject to see every book in that area.</p></div>
+    <div class="row g-3" id="homeCats"></div>
+  </div>
+  <div class="band-light"><div class="container section">
+    <div class="section-head d-flex justify-content-between align-items-end flex-wrap gap-2"><div><h2>Featured Academic Books</h2><p>Frequently used course texts.</p></div><a href="#/results" class="btn btn-outline-primary">Browse all books</a></div>
+    <div class="row g-3" id="homeFeatured"></div>
+  </div></div>
+  <div class="container section">
+    <div class="section-head"><h2>Recently Added Resources</h2><p>New additions to the demonstration catalogue.</p></div>
+    <div class="row g-3" id="homeRecent"></div>
+  </div>
+  <div class="band-light"><div class="container section">
+    <div class="section-head text-center"><h2>How It Works</h2><p>From search to shelf in four simple steps.</p></div>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-lg-3"><div class="how-card"><span class="how-num">1</span><i class="bi bi-search"></i><h3>Search</h3><p>Type a title, author, topic or ISBN.</p></div></div>
+      <div class="col-6 col-lg-3"><div class="how-card"><span class="how-num">2</span><i class="bi bi-funnel"></i><h3>Compare</h3><p>Filter results and check editions.</p></div></div>
+      <div class="col-6 col-lg-3"><div class="how-card"><span class="how-num">3</span><i class="bi bi-check2-circle"></i><h3>Check availability</h3><p>See copies and borrowing status.</p></div></div>
+      <div class="col-6 col-lg-3"><div class="how-card"><span class="how-num">4</span><i class="bi bi-geo-alt"></i><h3>Find or reserve</h3><p>Follow shelf steps or reserve a copy.</p></div></div>
+    </div>
+  </div></div>
+  <div class="container section" id="services">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5"><img src="images/library-location.jpg" class="img-fluid rounded-4 shadow-sm" alt="Illustration of library shelving seen from above" loading="lazy"></div>
+      <div class="col-lg-7">
+        <h2>About the Library &amp; Services</h2>
+        <p class="text-muted">The RIM Library supports learning, teaching and research. This prototype shows how a digital finder could connect catalogue search with the physical shelf.</p>
+        <div class="row g-3">
+          <div class="col-sm-6"><div class="svc"><i class="bi bi-book"></i><div><h3>Book lending</h3><p>Borrow course texts and references.</p></div></div></div>
+          <div class="col-sm-6"><div class="svc"><i class="bi bi-bookmark-check"></i><div><h3>Reservations</h3><p>Hold a book for collection.</p></div></div></div>
+          <div class="col-sm-6"><div class="svc"><i class="bi bi-people"></i><div><h3>Study spaces</h3><p>Quiet reading areas for students.</p></div></div></div>
+          <div class="col-sm-6"><div class="svc"><i class="bi bi-chat-dots"></i><div><h3>Staff help</h3><p>Ask the circulation desk for support.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container pb-5"><div class="cta">
+    <div><h2 class="h3 text-white mb-1">Can't remember the exact title?</h2><p class="mb-0 text-white-75">Use advanced search to combine author, subject, year and availability.</p></div>
+    <a href="#/advanced" class="btn btn-light btn-lg">Try Advanced Search</a>
+  </div></div>
+</section>
+
+<!-- SCREEN 02 RESULTS -->
+<section id="s-results" class="screen container py-4" data-title="Search Results" hidden>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#/home">Home</a></li><li class="breadcrumb-item active" aria-current="page">Search results</li></ol></nav>
+  <h1 class="h2" tabindex="-1">Search Results</h1>
+  <form id="resForm" class="search-box mb-3" role="search" novalidate>
+    <label for="resInput" class="visually-hidden">Search books</label>
+    <div class="input-group">
+      <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+      <input id="resInput" class="form-control form-control-lg" type="search" autocomplete="off" placeholder="Title, author, subject, ISBN or keywords">
+      <button class="btn btn-primary px-4" type="submit">Search</button>
+    </div>
+    <ul class="list-group suggest" id="resSuggest" hidden></ul>
+  </form>
+  <div id="resAlert" aria-live="polite"></div>
+  <div class="row g-4">
+    <aside class="col-lg-3" aria-label="Filters">
+      <button class="btn btn-outline-primary w-100 d-lg-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false" aria-controls="filterPanel"><i class="bi bi-funnel me-1"></i>Show filters</button>
+      <div class="collapse d-lg-block" id="filterPanel"><div class="card filter-card"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h6 mb-0">Filter results</h2><button class="btn btn-link btn-sm p-0" type="button" id="clearFilters">Clear filters</button></div>
+        <div class="mb-3"><label class="form-label" for="fSubject">Subject</label><select id="fSubject" class="form-select"></select></div>
+        <div class="mb-3"><label class="form-label" for="fAuthor">Author</label><select id="fAuthor" class="form-select"></select></div>
+        <div class="mb-3"><label class="form-label" for="fYear">Publication year</label><select id="fYear" class="form-select"><option value="">Any year</option><option value="2020-2100">2020 or later</option><option value="2015-2019">2015 – 2019</option><option value="2010-2014">2010 – 2014</option><option value="0-2009">Before 2010</option></select></div>
+        <div class="mb-3"><label class="form-label" for="fAvail">Availability</label><select id="fAvail" class="form-select"><option value="">Any</option><option value="available">Available now</option><option value="unavailable">Borrowed or unavailable</option></select></div>
+        <div><label class="form-label" for="fType">Book type</label><select id="fType" class="form-select"><option value="">All types</option><option>Textbook</option><option>Reference Book</option></select></div>
+      </div></div></div>
+    </aside>
+    <div class="col-lg-9">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <p class="mb-0" id="resSummary" aria-live="polite"></p>
+        <div class="d-flex align-items-center gap-2"><label for="sortSel" class="small text-muted mb-0">Sort by</label>
+          <select id="sortSel" class="form-select form-select-sm w-auto"><option value="rel">Relevance</option><option value="title">Title A–Z</option><option value="recent">Recently Added</option></select></div>
+      </div>
+      <div id="resList"></div>
+      <nav aria-label="Results pages" class="mt-4"><ul class="pagination justify-content-center" id="resPager"></ul></nav>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 03 ADVANCED -->
+<section id="s-advanced" class="screen container py-4" data-title="Advanced Search" hidden>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#/home">Home</a></li><li class="breadcrumb-item active" aria-current="page">Advanced search</li></ol></nav>
+  <h1 class="h2" tabindex="-1">Advanced Search</h1>
+  <p class="text-muted">Fill in as many or as few boxes as you like. You do not need exact details.</p>
+  <div class="row g-4"><div class="col-lg-8">
+    <form id="advForm" class="card p-3 p-md-4" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="aTitle">Title</label><input class="form-control" id="aTitle" placeholder="e.g. Marketing Management"></div>
+        <div class="col-md-6"><label class="form-label" for="aAuthor">Author</label><input class="form-control" id="aAuthor" placeholder="e.g. Kotler"></div>
+        <div class="col-md-6"><label class="form-label" for="aSubject">Subject keyword</label><input class="form-control" id="aSubject" placeholder="e.g. finance"></div>
+        <div class="col-md-6"><label class="form-label" for="aIsbn">ISBN</label><input class="form-control" id="aIsbn" inputmode="numeric" placeholder="e.g. 9780134236940"></div>
+        <div class="col-12"><label class="form-label" for="aKeywords">Keywords</label><input class="form-control" id="aKeywords" placeholder="e.g. strategy budgeting"></div>
+        <div class="col-md-4"><label class="form-label" for="aCat">Category</label><select class="form-select" id="aCat"></select></div>
+        <div class="col-md-4"><label class="form-label" for="aAvail">Availability</label><select class="form-select" id="aAvail"><option value="">Any</option><option value="available">Available now</option><option value="unavailable">Borrowed or unavailable</option></select></div>
+        <div class="col-md-4"><label class="form-label" for="aYear">Publication year</label><select class="form-select" id="aYear"><option value="">Any year</option><option value="2020-2100">2020 or later</option><option value="2015-2019">2015 – 2019</option><option value="2010-2014">2010 – 2014</option><option value="0-2009">Before 2010</option></select></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-4"><button class="btn btn-primary px-4" type="submit"><i class="bi bi-search me-1"></i>Search</button><button class="btn btn-outline-secondary" type="reset" id="advReset">Reset filters</button></div>
+    </form>
+  </div>
+  <div class="col-lg-4"><div class="card p-3 p-md-4 h-100"><h2 class="h6">Try these searches</h2><p class="small text-muted">Select a suggestion to fill the form.</p><div id="advSuggest" class="d-flex flex-wrap gap-2"></div></div></div></div>
+</section>
+
+<!-- SCREEN 04 DETAILS -->
+<section id="s-details" class="screen container py-4" data-title="Book Details" hidden><h2 class="visually-hidden">Book Details</h2><div id="detailsBody"></div></section>
+
+<!-- SCREEN 05 SHELF -->
+<section id="s-shelf" class="screen container py-4" data-title="Find on Shelf" hidden><h2 class="visually-hidden">Find on Shelf</h2><div id="shelfBody"></div></section>
+
+<!-- SCREEN 06 RESERVE -->
+<section id="s-reserve" class="screen container py-4" data-title="Reserve a Book" hidden>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#/home">Home</a></li><li class="breadcrumb-item"><a id="resBack" href="#/results">Book</a></li><li class="breadcrumb-item active" aria-current="page">Reserve</li></ol></nav>
+  <h1 class="h2" tabindex="-1">Reserve a Book</h1>
+  <div id="reserveBody">
+    <div id="formAlert" aria-live="assertive"></div>
+    <div class="row g-4">
+      <div class="col-lg-4 order-lg-2"><div id="reserveBook"></div></div>
+      <div class="col-lg-8">
+        <form id="reserveForm" class="card p-3 p-md-4" novalidate>
+          <h2 class="h5 mb-1">Your details</h2>
+          <p class="small text-muted mb-3">Filled in from your <a href="#/profile">profile</a>. Name and Student ID come from your account.</p>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="rName">Student name <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="rName" autocomplete="name" required readonly aria-describedby="fb-rName"><div class="invalid-feedback" id="fb-rName"></div></div>
+            <div class="col-md-6"><label class="form-label" for="rSid">Student ID <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="rSid" required readonly aria-describedby="hint-sid fb-rSid"><div class="form-text" id="hint-sid">Linked to your logged-in account.</div><div class="invalid-feedback" id="fb-rSid"></div></div>
+            <div class="col-md-6"><label class="form-label" for="rEmail">Email address <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="rEmail" type="email" autocomplete="email" required aria-describedby="fb-rEmail"><div class="invalid-feedback" id="fb-rEmail"></div></div>
+            <div class="col-md-6"><label class="form-label" for="rPhone">Contact number <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="rPhone" type="tel" autocomplete="tel" required aria-describedby="hint-ph fb-rPhone"><div class="form-text" id="hint-ph">8 digits, e.g. 17123456.</div><div class="invalid-feedback" id="fb-rPhone"></div></div>
+            <div class="col-md-6"><label class="form-label" for="rDate">Reservation date</label><input class="form-control" id="rDate" type="date" readonly></div>
+            <div class="col-md-6"><label class="form-label" for="rCollect">Preferred collection date <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="rCollect" type="date" required aria-describedby="hint-col fb-rCollect"><div class="form-text" id="hint-col">Weekdays, within the next 14 days.</div><div class="invalid-feedback" id="fb-rCollect"></div></div>
+            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="rAgree" required aria-describedby="fb-rAgree"><label class="form-check-label" for="rAgree">I agree to collect the book on the chosen date and follow RIM Library borrowing rules.</label><div class="invalid-feedback" id="fb-rAgree"></div></div></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-4"><button class="btn btn-primary px-4" type="submit"><i class="bi bi-bookmark-check me-1"></i>Confirm reservation</button><a class="btn btn-outline-secondary" id="resCancelLink" href="#/results">Cancel</a></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 07 MY RESERVATIONS -->
+<section id="s-my" class="screen container py-4" data-title="My Reservations" hidden>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#/home">Home</a></li><li class="breadcrumb-item active" aria-current="page">My reservations</li></ol></nav>
+  <h1 class="h2" tabindex="-1">My Reservations</h1>
+  <div class="alert alert-info small" role="note"><i class="bi bi-info-circle me-1"></i>Demonstration only: a new reservation moves from Pending to Confirmed to Ready for Collection automatically after a short time to show each status.</div>
+  <div id="myBody"></div>
+</section>
+
+<!-- SCREEN 09 LOGIN / REGISTER -->
+<section id="s-login" class="screen container py-5" data-title="Log in" hidden>
+  <div class="row justify-content-center"><div class="col-md-9 col-lg-7 col-xl-6">
+    <div class="card auth-card p-3 p-md-4">
+      <nav class="nav nav-pills auth-tabs mb-4" aria-label="Account">
+        <a class="nav-link active" id="tabLogin" href="#/login" aria-current="page">Log in</a>
+        <a class="nav-link" id="tabRegister" href="#/login/register">Register</a>
+      </nav>
+      <h1 class="h3 mb-1" id="authTitle" tabindex="-1">Log in to your account</h1>
+      <p class="text-muted" id="authLead"></p>
+      <div id="authNotice" aria-live="polite"></div>
+
+      <form id="loginForm" novalidate>
+        <div id="loginAlert" aria-live="assertive"></div>
+        <div class="mb-3"><label class="form-label" for="lSid">Student ID</label><input class="form-control form-control-lg" id="lSid" autocomplete="username" aria-describedby="fb-lSid"><div class="invalid-feedback" id="fb-lSid"></div></div>
+        <div class="mb-4"><label class="form-label" for="lPass">Password</label>
+          <div class="input-group has-validation"><input class="form-control form-control-lg" id="lPass" type="password" autocomplete="current-password" aria-describedby="fb-lPass"><button class="btn btn-outline-secondary" type="button" data-showpw="lPass" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button><div class="invalid-feedback" id="fb-lPass"></div></div></div>
+        <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Log in</button>
+        <p class="text-center mt-3 mb-0">New to the library? <a href="#/login/register">Create an account</a></p>
+      </form>
+
+      <form id="registerForm" novalidate hidden>
+        <div id="registerAlert" aria-live="assertive"></div>
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label" for="gName">Full name <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="gName" autocomplete="name" aria-describedby="fb-gName"><div class="invalid-feedback" id="fb-gName"></div></div>
+          <div class="col-md-6"><label class="form-label" for="gSid">Student ID <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="gSid" autocomplete="username" aria-describedby="fb-gSid"><div class="invalid-feedback" id="fb-gSid"></div></div>
+          <div class="col-md-6"><label class="form-label" for="gPhone">Contact number <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="gPhone" type="tel" autocomplete="tel" aria-describedby="fb-gPhone"><div class="invalid-feedback" id="fb-gPhone"></div></div>
+          <div class="col-12"><label class="form-label" for="gEmail">Email address <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="gEmail" type="email" autocomplete="email" aria-describedby="fb-gEmail"><div class="invalid-feedback" id="fb-gEmail"></div></div>
+          <div class="col-md-6"><label class="form-label" for="gPass">Password <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="gPass" type="password" autocomplete="new-password" aria-describedby="hint-gPass fb-gPass"><div class="form-text" id="hint-gPass">At least 8 characters, with a letter and a number.</div><div class="invalid-feedback" id="fb-gPass"></div></div>
+          <div class="col-md-6"><label class="form-label" for="gPass2">Confirm password <span class="text-danger" aria-hidden="true">*</span></label><input class="form-control" id="gPass2" type="password" autocomplete="new-password" aria-describedby="fb-gPass2"><div class="invalid-feedback" id="fb-gPass2"></div></div>
+        </div>
+        <button class="btn btn-primary btn-lg w-100 mt-4" type="submit"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Create account</button>
+        <p class="text-center mt-3 mb-0">Already registered? <a href="#/login">Log in</a></p>
+      </form>
+      <p class="small text-muted mt-4 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>If you forgot your credentials contact the focal person #focalperson@rim.edu.bt</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- SCREEN 10 PROFILE -->
+<section id="s-profile" class="screen container py-4" data-title="My Profile" hidden>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#/home">Home</a></li><li class="breadcrumb-item active" aria-current="page">My profile</li></ol></nav>
+  <h1 class="h2" tabindex="-1">My Profile</h1>
+  <div class="row g-4">
+    <div class="col-lg-4"><div class="info-card text-center">
+      <div class="avatar avatar-lg mx-auto mb-3" id="pAvatar" aria-hidden="true"></div>
+      <h2 class="h5 mb-0" id="pHeadName">Student name</h2><p class="meta mb-1" id="pHeadSid"></p><p class="meta mb-3" id="pSince"></p>
+      <div class="row g-2 mb-3"><div class="col-6"><div class="stat-box"><strong id="pActive">0</strong>Active</div></div><div class="col-6"><div class="stat-box"><strong id="pTotal">0</strong>Total</div></div></div>
+      <div class="d-grid gap-2"><a class="btn btn-primary" href="#/my"><i class="bi bi-bookmark-check me-1" aria-hidden="true"></i>My Reservations</a><button class="btn btn-outline-secondary" type="button" data-logout><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Log out</button></div>
+    </div></div>
+    <div class="col-lg-8">
+      <form id="profileForm" class="card p-3 p-md-4 mb-4" novalidate>
+        <h2 class="h5 mb-3">Personal details</h2>
+        <div id="profileAlert" aria-live="polite"></div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="pName">Full name</label><input class="form-control" id="pName" autocomplete="name" aria-describedby="fb-pName"><div class="invalid-feedback" id="fb-pName"></div></div>
+          <div class="col-md-6"><label class="form-label" for="pSid">Student ID</label><input class="form-control" id="pSid" readonly aria-describedby="hint-psid"><div class="form-text" id="hint-psid">Your Student ID cannot be changed.</div></div>
+          <div class="col-md-6"><label class="form-label" for="pEmail">Email address</label><input class="form-control" id="pEmail" type="email" autocomplete="email" aria-describedby="fb-pEmail"><div class="invalid-feedback" id="fb-pEmail"></div></div>
+          <div class="col-md-6"><label class="form-label" for="pPhone">Contact number</label><input class="form-control" id="pPhone" type="tel" autocomplete="tel" aria-describedby="fb-pPhone"><div class="invalid-feedback" id="fb-pPhone"></div></div>
+        </div>
+        <div class="mt-4"><button class="btn btn-primary px-4" type="submit"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Save changes</button></div>
+      </form>
+      <form id="passForm" class="card p-3 p-md-4 mb-4" novalidate>
+        <h2 class="h5 mb-3">Change password</h2>
+        <div id="passAlert" aria-live="polite"></div>
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label" for="cOld">Current password</label><input class="form-control" id="cOld" type="password" autocomplete="current-password" aria-describedby="fb-cOld"><div class="invalid-feedback" id="fb-cOld"></div></div>
+          <div class="col-md-6"><label class="form-label" for="cNew">New password</label><input class="form-control" id="cNew" type="password" autocomplete="new-password" aria-describedby="fb-cNew"><div class="invalid-feedback" id="fb-cNew"></div></div>
+          <div class="col-md-6"><label class="form-label" for="cNew2">Confirm new password</label><input class="form-control" id="cNew2" type="password" autocomplete="new-password" aria-describedby="fb-cNew2"><div class="invalid-feedback" id="fb-cNew2"></div></div>
+        </div>
+        <div class="mt-4"><button class="btn btn-outline-primary px-4" type="submit"><i class="bi bi-key me-1" aria-hidden="true"></i>Update password</button></div>
+      </form>
+      <div class="info-card"><h2 class="h5">Recent reservations</h2><div id="pRecent"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 08 STATES -->
+<section id="s-states" class="screen container py-4" data-title="System States" hidden>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#/home">Home</a></li><li class="breadcrumb-item active" aria-current="page">System states</li></ol></nav>
+  <h1 class="h2" tabindex="-1">System States</h1>
+  <p class="text-muted">How the finder responds when something is empty, unavailable or goes wrong. Each state offers a clear next action.</p>
+  <div class="row g-4" id="statesGrid"></div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-5"><span class="footer-logo"><img src="images/rim-logo.png" alt="Royal Institute of Management logo"></span><p class="mt-3 mb-1">RIM Library Book Finder</p><p class="small text-white-75"> Invest Your Time in Reading to Become Wiser</p></div>
+      <div class="col-6 col-lg-3"><h2 class="h6 text-white">Explore</h2><ul class="list-unstyled small"><li><a href="#/home">Home</a></li><li><a href="#/results">Browse Books</a></li><li><a href="#/advanced">Advanced Search</a></li><li><a href="#/my">My Reservations</a></li></ul></div>
+      <div class="col-6 col-lg-4"><h2 class="h6 text-white">Help</h2><ul class="list-unstyled small"><li><a href="#/states">System States</a></li><li>Ask staff at the circulation desk, Ground Floor.</li></ul></div>
+    </div>
+    <hr class="border-secondary"><p class="small mb-0 text-white-75">&copy; 2026 Royal Institute of Management, Bhutan.</p>
+  </div>
+</footer>
+
+<!-- Modals & toast -->
+<div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content text-center p-3">
+  <div class="modal-body"><div class="state-icon ok mx-auto"><i class="bi bi-check-lg"></i></div><h2 class="h4" id="successTitle">Reservation successful</h2><p id="successText" class="mb-2"></p><p class="mb-3">Reservation ID<br><strong class="fs-4 text-primary" id="successId"></strong></p>
+  <p class="small text-muted">Keep this ID. Collect your book from the circulation desk on your chosen date.</p>
+  <div class="d-grid gap-2"><a class="btn btn-primary" href="#/my" data-bs-dismiss="modal">View My Reservations</a><a class="btn btn-outline-primary" id="successShelf" href="#/home" data-bs-dismiss="modal">Find on Shelf</a></div></div></div></div></div>
+
+<div class="modal fade" id="cancelModal" tabindex="-1" role="dialog" aria-labelledby="cancelTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" id="cancelTitle">Cancel this reservation?</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><p id="cancelText"></p><p class="small text-muted mb-0">You can reserve the book again later if copies are available.</p></div>
+  <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep reservation</button><button class="btn btn-danger" id="confirmCancel">Yes, cancel it</button></div></div></div></div>
+
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" id="detailModalTitle">Reservation details</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="detailModalBody"></div><div class="modal-footer"><button class="btn btn-primary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex"><div class="toast-body" id="toastMsg"></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
